@@ -1,0 +1,170 @@
+/* =========================
+   FONTES
+========================= */
+@font-face {
+  font-family: "Neuland-Inline";
+  src: url("https://db.onlinewebfonts.com/t/3000a0539c78d3cf6ab2d94db856f5ef.eot");
+  src: url("https://db.onlinewebfonts.com/t/3000a0539c78d3cf6ab2d94db856f5ef.eot?#iefix") format("embedded-opentype"),
+       url("https://db.onlinewebfonts.com/t/3000a0539c78d3cf6ab2d94db856f5ef.woff2") format("woff2"),
+       url("https://db.onlinewebfonts.com/t/3000a0539c78d3cf6ab2d94db856f5ef.woff") format("woff"),
+       url("https://db.onlinewebfonts.com/t/3000a0539c78d3cf6ab2d94db856f5ef.ttf") format("truetype"),
+       url("https://db.onlinewebfonts.com/t/3000a0539c78d3cf6ab2d94db856f5ef.svg#Neuland-Inline") format("svg");
+}
+
+/* =========================
+   VARIÁVEIS
+========================= */
+:root{
+  --nav-h-desktop: 90px;
+  --nav-h-mob-portrait: 64px;
+  --nav-h-mob-landscape: 56px;
+}
+
+/* =========================
+   RESET
+========================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* Scrollbar */
+html::-webkit-scrollbar { width: 10px; }
+html::-webkit-scrollbar-thumb { background: #023c10; }
+html::-webkit-scrollbar-track { background: #215a21cb; }
+
+/* =========================
+   LAYOUT BASE
+========================= */
+body {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 20px;
+  background-color: #0f460feb;
+  color: #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  /* evita que o conteúdo fique escondido sob a navbar fixa */
+  padding-top: var(--nav-h-desktop);
+}
+
+/* =========================
+   NAVEGAÇÃO
+========================= */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h-desktop);
+  background-color: #023c10;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* área segura (entalhe) no iOS */
+  padding-top: env(safe-area-inset-top);
+
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.logo { height: 100%; max-height: 70px; width: auto; }
+
+/* =========================
+   SEÇÃO PRINCIPAL (KEYLON)
+========================= */
+.keylon {
+  background-image: url("/imgs/keylon1.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-attachment: fixed;
+
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: 40rem;
+}
+
+/* =========================
+   CONTEÚDO
+========================= */
+.titulo {
+  font-family: "Neuland-Inline", sans-serif;
+  font-size: 60px;
+  margin: 50px 0 20px;
+  text-shadow: 2px 2px 4px #000000;
+}
+
+p { margin: 10px; text-align: center; font-size: 23px; line-height: 1.25; }
+
+div {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 50px; margin-top: 40px;
+}
+
+#filme {
+  width: 240px; height: 340px;
+  border-radius: 10px; border: 2px solid #031d09a9;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  cursor: pointer; transition: transform 0.3s ease;
+}
+#filme:hover { transform: scale(1.05); }
+
+a {
+  display: block; width: 270px; margin-top: 10px;
+  font-size: 15px; text-align: center;
+  text-decoration: none; color: #f0f0f0;
+}
+
+/* =========================
+   RODAPÉ
+========================= */
+footer {
+  margin-top: 100px; width: 100%; padding: 20px; text-align: center;
+  color: #d0d0d0; background-color: #023c10;
+  box-shadow: 0 -2px 5px rgba(0,0,0,0.3);
+}
+footer p { font-size: 16px; }
+
+/* =========================
+   RESPONSIVIDADE
+   (media queries no FINAL para terem prioridade)
+========================= */
+
+/* Mobile (regras gerais) */
+@media (max-width: 768px) {
+  body { padding-top: var(--nav-h-mob-portrait); }
+  .logo { max-height: 48px; }
+}
+
+/* CELULAR - VERTICAL (portrait) */
+@media (max-width: 768px) and (orientation: portrait) {
+  .navbar { height: var(--nav-h-mob-portrait); }
+
+  .keylon {
+    background-size: contain;       /* mostra inteira */
+    background-attachment: scroll;  /* evita bug do fixed no mobile */
+    height: 13rem;                  /* viewport estável no mobile */
+    aspect-ratio: auto;
+  }
+
+  body { padding-top: calc(var(--nav-h-mob-portrait) + env(safe-area-inset-top)); }
+}
+
+/* CELULAR - HORIZONTAL (landscape) */
+@media (max-width: 768px) and (orientation: landscape) {
+  .navbar { height: var(--nav-h-mob-landscape); }
+
+  .keylon {
+    background-size: cover;
+    background-attachment: scroll;
+    height: 100svh;
+  }
+
+  body { padding-top: var(--nav-h-mob-landscape); }
+}
+
+/* Extra pequeno */
+@media (max-width: 480px) {
+  a { width: 100%; }
+  #filme { width: 60%; height: auto; }
+}
